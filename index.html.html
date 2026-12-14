@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <style>
     :root {
       --bg: #05070b;
@@ -382,7 +383,7 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Batch export all page tables to JSON</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 14-day full refund guarantee via Paddle</li>
           </ul>
-          <a class="btn btn-primary" href="#" onclick="alert('Paddle Checkout will be connected right after store approval.'); return false;">Buy Pro License — $19</a>
+          <a class="btn btn-primary" href="#" onclick="return openProCheckout();">Buy Pro License — $19</a>
         </div>
       </div>
     </section>
@@ -417,6 +418,23 @@
   </div>
 
   <script>
+    if (window.Paddle) {
+      Paddle.Initialize({
+        token: "live_7124550ffe10a710d770b60cf82"
+      });
+    }
+
+    function openProCheckout() {
+      if (!window.Paddle) {
+        alert("Checkout is loading. Please try again in a moment.");
+        return false;
+      }
+      Paddle.Checkout.open({
+        items: [{ priceId: "pri_01m9s24rf2990hnc4yjjf7swg3", quantity: 1 }]
+      });
+      return false;
+    }
+
     const PREVIEWS = {
       md: "| Model | Speed | Context |\n| --- | --- | --- |\n| TabulaMint Free | Instant | Single Table |\n| TabulaMint Pro | Instant | All Tables |",
       code: "```javascript\nconst clean = await extractTables({ mode: 'markdown' });\nconsole.log(clean.status);\n```",
